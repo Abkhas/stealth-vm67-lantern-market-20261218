@@ -57,13 +57,13 @@ def market(d,rng,doused_row=1):
 
 def dark_lane(img):
     ov=Image.new("RGBA",(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
-    od.polygon([(0,300),(W,258),(W,392),(0,434)],fill=(18,14,52,168))
+    od.polygon([(0,300),(W,258),(W,392),(0,434)],fill=(30,24,80,104))
     img.paste(Image.alpha_composite(img.convert("RGBA"),ov).convert("RGB"),(0,0))
     return ImageDraw.Draw(img)
 
 def cone(d,x,y,ang,r=330,half=0.40):
     pts=[(x,y)]+[(x+r*math.cos(ang-half+2*half*i/24),y+r*math.sin(ang-half+2*half*i/24)) for i in range(25)]
-    d.polygon(pts,fill=(255,92,72))
+    d.polygon(pts,fill=(255,64,48))
 
 def person(d,x,y,body,mask_col,label,sub=None,ghost=False):
     if ghost:
@@ -109,8 +109,8 @@ def cover():
     chip(d,636,224,"swap in light = seen 64%",fill=RED)
     signs(d,150)
     headline(d,"DOUSE THE ROW. SWAP THE MASK.","MARA hunts the OLD face — caught carrying 12 purses loses $360")
-    rr(d,[22,540,660,584],10,RED)
-    txt(d,(38,550),"NEAR MISS — dark lane saved you · 82%->14%",F(20),CREAM)
+    rr(d,[22,532,700,588],10,RED)
+    txt(d,(38,546),"NEAR MISS — dark lane saved you · 82%->14%",F(23),CREAM)
     footer(d,FOOT); return img
 
 def swap_shot():
